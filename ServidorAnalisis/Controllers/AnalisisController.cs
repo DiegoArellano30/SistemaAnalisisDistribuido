@@ -8,7 +8,6 @@ namespace ServidorAnalisis.Controllers
     [Route("api/[controller]")]
     public class AnalisisController : ControllerBase
     {
-        // Endpoint REST accesible mediante GET en: /api/analisis/estado
         [HttpGet("estado")]
         public ActionResult<EstadoServidor> ObtenerEstado()
         {
@@ -33,7 +32,6 @@ namespace ServidorAnalisis.Controllers
 
             if (solicitud.UsarParalelismo)
             {
-                // MODO PARALELO: Data Parallelism + Task Parallelism (3 tareas) + lock
                 object cerrojoLista = new object();
 
                 Parallel.ForEach(solicitud.Textos, (texto, estado, indice) =>
@@ -71,7 +69,6 @@ namespace ServidorAnalisis.Controllers
             }
             else
             {
-                // MODO SECUENCIAL: Un solo hilo procesa documento por documento y tarea por tarea
                 for (int i = 0; i < solicitud.Textos.Count; i++)
                 {
                     string[] palabras = solicitud.Textos[i].Split(separadores, StringSplitOptions.RemoveEmptyEntries);

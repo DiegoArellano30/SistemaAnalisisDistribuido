@@ -33,7 +33,6 @@ namespace ClienteWinForms
             await ComprobarEstadoServidorAsync();
         }
 
-        // Consulta asíncrona GET para verificar si el servidor REST responde
         private async Task ComprobarEstadoServidorAsync()
         {
             lblEstadoServidor.ForeColor = Color.FromArgb(250, 204, 21);
@@ -55,7 +54,6 @@ namespace ClienteWinForms
             }
         }
 
-        // Abre el formulario modal para cambiar la IP/puerto del servidor
         private async void btnConfigUrl_Click(object sender, EventArgs e)
         {
             using var modal = new FormConfigServidor(_urlBaseServidor);
@@ -135,7 +133,6 @@ namespace ClienteWinForms
             }
         }
 
-        // Ejecuta automáticamente Secuencial vs. Paralelo y dibuja las barras comparativas
         private async void btnBenchmark_Click(object sender, EventArgs e)
         {
             var lineas = ObtenerLineasValidas();
@@ -160,7 +157,6 @@ namespace ClienteWinForms
                     long tPar = Math.Max(1, informePar.TiempoProcesamientoMs);
                     long maxTiempo = Math.Max(tSeq, tPar);
 
-                    // Actualizamos el ancho proporcional de ambas barras visuales (máximo 470 px)
                     pnlBarraSeq.Width = (int)(470.0 * tSeq / maxTiempo);
                     pnlBarraPar.Width = (int)(470.0 * tPar / maxTiempo);
 

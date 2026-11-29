@@ -1,6 +1,5 @@
 ﻿namespace NucleoCompartido
 {
-    // 1. DTO DE ENTRADA: Incluye el modo de ejecución y la palabra a buscar
     public class SolicitudLote
     {
         public List<string> Textos { get; set; } = new List<string>();
@@ -8,7 +7,6 @@
         public string PalabraBuscar { get; set; } = "sistemas";
     }
 
-    // 2. DTO DE RESULTADO POR DOCUMENTO
     public class ResultadoDocumento
     {
         public int NumeroDocumento { get; set; }
@@ -18,7 +16,6 @@
         public int AparicionesPalabraClave { get; set; }
     }
 
-    // 3. DTO DE RESPUESTA GLOBAL: Devuelve los resultados y las métricas del servidor
     public class RespuestaAnalisis
     {
         public List<ResultadoDocumento> Resultados { get; set; } = new List<ResultadoDocumento>();
@@ -27,7 +24,14 @@
         public int NucleosDisponibles { get; set; }
     }
 
-    // 4. CLASE BASE ABSTRACTA (POO - Herencia y Polimorfismo)
+    public class EstadoServidor
+    {
+        public string Estado { get; set; } = string.Empty;
+        public int Nucleos { get; set; }
+        public string Maquina { get; set; } = string.Empty;
+        public string HoraServidor { get; set; } = string.Empty;
+    }
+
     public abstract class AnalizadorTexto
     {
         public string NombreTarea { get; protected set; }
@@ -40,7 +44,6 @@
         public abstract string Procesar(string[] palabras);
     }
 
-    // CLASE DERIVADA 1: Palabra más larga
     public class AnalizadorLongitud : AnalizadorTexto
     {
         public AnalizadorLongitud() : base("Palabra más larga") { }
@@ -52,7 +55,6 @@
         }
     }
 
-    // CLASE DERIVADA 2: Palabras frecuentes
     public class AnalizadorFrecuencia : AnalizadorTexto
     {
         public AnalizadorFrecuencia() : base("Frecuencia") { }
@@ -70,7 +72,6 @@
         }
     }
 
-    // CLASE DERIVADA 3: Conteo de palabra clave específica
     public class AnalizadorPalabraClave : AnalizadorTexto
     {
         private readonly string _termino;
@@ -86,13 +87,5 @@
             int conteo = palabras.Count(w => w.Equals(_termino, StringComparison.OrdinalIgnoreCase));
             return conteo.ToString();
         }
-    }
-    // 5. DTO DE ESTADO DEL SERVIDOR (para comprobar conexión y núcleos desde el cliente)
-    public class EstadoServidor
-    {
-        public string Estado { get; set; } = string.Empty;
-        public int Nucleos { get; set; }
-        public string Maquina { get; set; } = string.Empty;
-        public string HoraServidor { get; set; } = string.Empty;
     }
 }

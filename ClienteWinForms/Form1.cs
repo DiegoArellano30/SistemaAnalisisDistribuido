@@ -21,7 +21,7 @@ namespace ClienteWinForms
             }
 
             btnEnviar.Enabled = false;
-            lblEstado.Text = "Enviando lote al servidor distribuido...";
+            lblEstado.Text = "Procesando en el servidor distribuido...";
 
             try
             {
@@ -29,18 +29,28 @@ namespace ClienteWinForms
                     .Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
                     .ToList();
 
-                var solicitud = new SolicitudLote { Textos = lineas };
+                var solicitud = new SolicitudLote
+                {
+                    Textos = lineas,
+                    UsarParalelismo = chkParalelo.Checked,
+                    PalabraBuscar = txtPalabraClave.Text
+                };
+
                 string urlServidor = "https://localhost:7004/api/analisis/procesar";
 
                 HttpResponseMessage respuesta = await httpClient.PostAsJsonAsync(urlServidor, solicitud);
                 respuesta.EnsureSuccessStatusCode();
 
-                var resultados = await respuesta.Content.ReadFromJsonAsync<List<ResultadoDocumento>>();
+                var informe = await respuesta.Content.ReadFromJsonAsync<RespuestaAnalisis>();
 
-                dgvResultados.DataSource = resultados;
-                dgvResultados.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                if (informe != null)
+                {
+                    dgvResultados.DataSource = informe.Resultados;
+                    dgvResultados.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
-                lblEstado.Text = $"Completado: {resultados?.Count ?? 0} documentos analizados.";
+                    lblEstado.Text = $"Modo {informe.ModoEjecucion} ({informe.NucleosDisponibles} núcleos CPU): " +
+                                     $"{informe.Resultados.Count} docs en {informe.TiempoProcesamientoMs} ms.";
+                }
             }
             catch (Exception ex)
             {

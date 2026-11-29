@@ -8,6 +8,19 @@ namespace ServidorAnalisis.Controllers
     [Route("api/[controller]")]
     public class AnalisisController : ControllerBase
     {
+        // Endpoint REST accesible mediante GET en: /api/analisis/estado
+        [HttpGet("estado")]
+        public ActionResult<EstadoServidor> ObtenerEstado()
+        {
+            return Ok(new EstadoServidor
+            {
+                Estado = "Online",
+                Nucleos = Environment.ProcessorCount,
+                Maquina = Environment.MachineName,
+                HoraServidor = DateTime.Now.ToString("HH:mm:ss")
+            });
+        }
+
         [HttpPost("procesar")]
         public ActionResult<RespuestaAnalisis> ProcesarLote([FromBody] SolicitudLote solicitud)
         {

@@ -87,4 +87,12 @@
             return conteo.ToString();
         }
     }
+    // 5. DTO DE ESTADO DEL SERVIDOR (para comprobar conexión y núcleos desde el cliente)
+    public class EstadoServidor
+    {
+        public string Estado { get; set; } = string.Empty;
+        public int Nucleos { get; set; }
+        public string Maquina { get; set; } = string.Empty;
+        public string HoraServidor { get; set; } = string.Empty;
+    }
 }
